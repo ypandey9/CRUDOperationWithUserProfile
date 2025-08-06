@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>User List</title>
+</head>
+<body>
+	<h2>All User Profiles</h2>
+	<table border="1">
+		<tr>
+			<th>Name</th>
+			<th>Gender</th>
+			<th>Country</th>
+			<th>Languages</th>
+			<th>Skills</th>
+		</tr>
+		<tr th:each="u : ${users}">
+			<td th:text="${u.name}"></td>
+			<td th:text="${u.gender}"></td>
+			<td th:text="${u.country}"></td>
+			<td th:text="${u.languages}"></td>
+			<td th:text="${u.skills}"></td>
+			
+			<td><a th:href="@{'/edit/'+${u.id}}">Edit</a> 
+			<a th:href="@{'/delete/'+${u.id}}">Delete</a></td>
+		</tr>
+	</table>
+	<a th:href="@{/}">Add New</a>
+</body>
+</html>

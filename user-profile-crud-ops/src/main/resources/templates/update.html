@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+
+<form th:action="@{/submit}" th:object="${user}" method="post">
+    <input type="hidden" th:field="*{id}" />
+
+    <label>Name:</label>
+    <input type="text" th:field="*{name}" /><br/>
+
+    <label>Gender:</label><br/>
+    <input type="radio" name="gender" value="Male" th:checked="${user.gender == 'Male'}" /> Male
+    <input type="radio" name="gender" value="Female" th:checked="${user.gender == 'Female'}" /> Female<br/>
+
+    <label>Country:</label><br/>
+    <select th:field="*{country}">
+        <option value="">--Select--</option>
+        <option th:value="'India'" th:selected="${user.country == 'India'}">India</option>
+        <option th:value="'USA'" th:selected="${user.country == 'USA'}">USA</option>
+        <option th:value="'Canada'" th:selected="${user.country == 'Canada'}">Canada</option>
+    </select><br/>
+
+    <!-- Skills and Languages -->
+    <div>
+        <label>Skills:</label><br/>
+        <input type="checkbox" name="skills" value="Java" th:checked="${user.skills.contains('Java')}" /> Java <br/>
+        <input type="checkbox" name="skills" value="Python" th:checked="${user.skills.contains('Python')}" /> Python <br/>
+        <input type="checkbox" name="skills" value="C++" th:checked="${user.skills.contains('C++')}" /> C++ <br/>
+        <input type="checkbox" name="skills" value="Spring Boot" th:checked="${user.skills.contains('Spring Boot')}" /> Spring Boot <br/>
+    	<input type="checkbox" name="skills" value="React" th:checked="${user.skills.contains('React')}" /> React <br/>
+    	<input type="checkbox" name="skills" value="SQL" th:checked="${user.skills.contains('SQL')}" /> SQL<br/>
+    </div>
+
+    <div>
+        <label>Languages Known:</label><br/>
+        <select name="languages" multiple size="4">
+            <option th:value="'English'" th:selected="${user.languages.contains('English')}">English</option>
+            <option th:value="'Hindi'" th:selected="${user.languages.contains('Hindi')}">Hindi</option>
+            <option th:value="'Spanish'" th:selected="${user.languages.contains('Spanish')}">Spanish</option>
+            <option th:value="'German'" th:selected="${user.languages.contains('German')}">German</option>
+        </select>
+    </div>
+
+    <br/>
+    <button type="submit">Update</button>
+</form>
+
+
+</body>
+</html>
